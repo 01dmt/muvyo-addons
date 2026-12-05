@@ -1,12 +1,12 @@
 {
  "name": "MoonTV 资源库",
- "sequence": 7,
+ "sequence": 8,
  "plugins": [
   {
    "id": "01dmt.moontv",
    "name": "MoonTV 资源库",
-   "version": "0.2.3",
-   "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，支持可视化勾选源、最近 24h 更新与 Muvyo 内置 TMDB 识别。",
+   "version": "0.3.0",
+   "description": "纯 TMDB 刮削模式：仅从源站提取片名、年份、类型与播放分集，由插件直连 TMDB 拉取高清官图海报、横版背景图、评分、简介与带头像演职员表。",
    "author": "01dmt",
    "path": "plugins/01dmt.moontv",
    "api": 1

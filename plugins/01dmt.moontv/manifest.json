@@ -2,56 +2,56 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，支持可视化勾选源、最近 24h 更新与 Muvyo 内置 TMDB 识别。",
-  "release_notes": "v0.2.3：命中 tmdb_id 时保留源站海报、简介、标签与演职员作为兜底（不再清空），同时透出 tmdb_id 并将源站确实缺失的背景图/评分/简介留空给 Muvyo 自动补全，避免 Muvyo 服务端 TMDB 补全超时或未生效时详情页变空。",
+  "description": "纯 TMDB 刮削模式：仅从源站提取片名、年份、类型与播放分集，由插件直连 TMDB 拉取高清官图海报、横版背景图、评分、简介与带头像演职员表。",
+  "release_notes": "v0.3.0：切换为纯 TMDB 刮削模式——不再使用源站海报兜底，仅提取源站的片名、年份与 movie/tv 类型，在列表页与详情页直连 TMDB API 拉取官图海报、横版背景图、评分、简介、标签与带头像演职员并缓存 7 天。",
   "permissions": {
     "muvyo": ["tmdb.search"],
     "domains": [
+      "api.themoviedb.org",
+      "image.tmdb.org",
       "api.maoyanapi.top",
-      "www.maoyanimg.top",
-      "*.maoyanimg.top",
-      "*.doubanio.com",
       "play.maoyanplay.top",
       "*.maoyanplay.top",
       "ikunzyapi.com",
-      "tu.ikisfyigdaisasdad.com",
-      "ynztctv.com",
-      "*.ynztctv.com",
       "bfikuncdn.com",
       "*.bfikuncdn.com",
       "kkzycdn.com:65",
       "*.kkzycdn.com:65",
       "caiji.maotaizy.cc",
-      "mtzy2.com",
-      "*.mtzy2.com",
       "*.tix8opu.cn",
       "iqiyizyapi.com",
-      "tu.iqiyizyimg.com",
-      "*.iqiyizyimg.com",
       "play.ly166.com:65",
       "*.ly166.com:65",
       "raw.githubusercontent.com"
     ],
     "user_domains": {
       "label": "额外允许访问的自定义域名（可选）",
-      "help": "使用内置源时无需填写。仅当你添加了自定义订阅或其它源站时，再补充对应 API、封面和 m3u8 分片域名（支持 *.example.com）。",
+      "help": "使用内置源时无需填写。仅当你添加了自定义订阅或其它源站时，再补充对应 API 和 m3u8 分片域名（支持 *.example.com）。",
       "max": 64
     }
   },
   "config": [
+    {
+      "key": "tmdb_token",
+      "label": "TMDB Read Token / API Key",
+      "type": "secret",
+      "width": "full",
+      "placeholder": "粘贴 TMDB v4 Read Access Token（推荐）或 v3 API Key",
+      "help": "必填以启用纯 TMDB 刮削（如 Muvyo 主配置已填 v3 Key，这里请填同一账号下的 v4 Read Access Token 以避免重复凭据校验）。"
+    },
     {
       "key": "builtin_sources",
       "label": "启用内置源",
       "type": "multiselect",
       "width": "full",
       "options": [
-        { "value": "ikun", "label": "iKun资源（推荐 · 封面与播放全通）" },
-        { "value": "maotai", "label": "茅台资源（片库全 · 欧美/热剧更新快）" },
-        { "value": "maoyan", "label": "猫眼资源（播放流畅 · 部分封面依赖 TMDB 补全）" },
+        { "value": "ikun", "label": "iKun资源（播放稳定）" },
+        { "value": "maotai", "label": "茅台资源（欧美/热剧更新快）" },
+        { "value": "maoyan", "label": "猫眼资源（播放流畅）" },
         { "value": "iqiyi", "label": "爱奇艺资源（综合片库）" }
       ],
       "help": "勾选要启用的内置源；全部不选且未填自定义源时，默认启用全部内置源。"
@@ -61,21 +61,7 @@
       "label": "仅显示一级主分类",
       "type": "bool",
       "default": "false",
-      "help": "开启后隐藏苹果CMS里几十个细分二级分类，只保留「全部最新」「最近 24h 更新」和一级大类（电影、连续剧、综艺、动漫等）。"
-    },
-    {
-      "key": "prefer_tmdb_detail",
-      "label": "详情页优先用 TMDB 刮削",
-      "type": "bool",
-      "default": "true",
-      "help": "开启后，详情页将通过「片名 + 年份 + 类型」调用 Muvyo 内置 TMDB 识别拿 tmdb_id，并由 Muvyo 自动补全高清海报、背景图、评分、简介与带头像演职员。"
-    },
-    {
-      "key": "play_prefer",
-      "label": "优先播放线路关键词",
-      "type": "text",
-      "default": "m3u8",
-      "help": "当作品包含多条播放线路时，优先选择线路名或链接包含该关键词的线路。"
+      "help": "开启后隐藏苹果CMS里几十个细分二级分类，只保留「全部最新」「最近 24h 更新」和一级大类。"
     },
     {
       "key": "hide_categories",
@@ -83,6 +69,13 @@
       "type": "text",
       "default": "伦理,福利,写真,里番,擦边,预告片,资讯",
       "help": "英文或中文逗号分隔，分类名包含这些关键词时将被过滤隐藏，留空表示不过滤。"
+    },
+    {
+      "key": "play_prefer",
+      "label": "优先播放线路关键词",
+      "type": "text",
+      "default": "m3u8",
+      "help": "当作品包含多条播放线路时，优先选择线路名或链接包含该关键词的线路。"
     },
     {
       "key": "timeout",
@@ -93,14 +86,14 @@
       "step": 1,
       "unit": "秒",
       "default": "10",
-      "help": "每个源站接口请求的超时时间（3–18 秒）。"
+      "help": "每个接口请求的超时时间（3–18 秒）。"
     },
     {
       "key": "use_proxy",
       "label": "通过系统代理请求",
       "type": "bool",
       "default": "false",
-      "help": "开启后将通过 Muvyo 配置的系统代理发起接口请求。"
+      "help": "开启后源站与 TMDB 请求均经由 Muvyo 系统代理发出（国内 NAS 建议开启）。"
     },
     {
       "key": "subscription_url",
@@ -128,18 +121,23 @@
     }
   ],
   "settings": {
-    "description": "使用说明：\n1. 在下方「启用内置源」直接勾选你想要的源（推荐优先勾选 iKun资源、茅台资源），保存启用后即可在「封面 & 虚拟库」挂载。\n2. 如果觉得分类太多，打开「仅显示一级主分类」即可精简为大类 + 最近 24h 更新。\n3. 需要接入更多第三方源时，再展开下方「扩展订阅与自定义源」并在连接设置补充对应域名。",
+    "description": "纯 TMDB 刮削模式说明：\n1. 填入「TMDB Read Token / API Key」（推荐填 TMDB 后台的 v4 Read Access Token，国内 NAS 建议同时开启「通过系统代理请求」）。\n2. 插件不再使用源站海报兜底，仅提取源站的片名、年份、类型与分集，列表页和详情页全部由 TMDB 刮削补全高清官图、横版背景图、评分、简介与带头像演职员，并缓存 7 天。",
     "columns": 2,
     "sections": [
       {
-        "title": "内置源与分类展示",
+        "title": "TMDB 刮削设置",
         "columns": 2,
-        "fields": ["builtin_sources", "top_categories_only", "prefer_tmdb_detail", "hide_categories"]
+        "fields": ["tmdb_token", "use_proxy"]
       },
       {
-        "title": "播放与网络",
+        "title": "内置源与分类展示",
         "columns": 2,
-        "fields": ["play_prefer", "timeout", "use_proxy"]
+        "fields": ["builtin_sources", "top_categories_only", "hide_categories"]
+      },
+      {
+        "title": "播放与超时",
+        "columns": 2,
+        "fields": ["play_prefer", "timeout"]
       },
       {
         "title": "扩展订阅与自定义源（可选）",
