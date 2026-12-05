@@ -2,12 +2,12 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.3.1",
-  "min_mv_version": "4.0.8",
+  "version": "0.4.0",
+  "min_mv_version": "4.2.9",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "纯 TMDB 刮削模式：仅从源站提取片名、年份、类型与播放分集，由插件直连 TMDB 拉取高清官图海报、横版背景图、评分、简介与带头像演职员表。",
-  "release_notes": "v0.3.1：增强电影兼容——完善动作片/科幻片/惊悚片/纪录片/动画电影等二级电影分类识别，并在 TMDB 刮削首选类型未命中时自动跨 movie/tv 类型重试，减少漏刮。",
+  "description": "全面适配 Muvyo v4.2.9：支持 HLS 客户端直连、电影内容库与纯 TMDB 刮削（优先复用 Muvyo 内置 TMDB，亦支持自填 Token 加速列表页官图）。",
+  "release_notes": "v0.4.0（适配 Muvyo v4.2.9）：1）为公网 HTTPS .m3u8 播放地址开启 direct_play: true，配合设置页「允许 HLS 客户端直连」开关实现客户端直连播放；2）支持直接复用 Muvyo v4.2.9 内置 TMDB 详情与自动补全，TMDB Token 改为可选项；3）兼容 v4.2.9 电影内容库类型。",
   "permissions": {
     "muvyo": ["tmdb.search"],
     "domains": [
@@ -37,11 +37,11 @@
   "config": [
     {
       "key": "tmdb_token",
-      "label": "TMDB Read Token / API Key",
+      "label": "TMDB Read Token / API Key（可选）",
       "type": "secret",
       "width": "full",
-      "placeholder": "粘贴 TMDB v4 Read Access Token（推荐）或 v3 API Key",
-      "help": "必填以启用纯 TMDB 刮削（如 Muvyo 主配置已填 v3 Key，这里请填同一账号下的 v4 Read Access Token 以避免重复凭据校验）。"
+      "placeholder": "留空则复用 Muvyo v4.2.9 内置 TMDB；填写 v4 Token 可加速列表页全量官图",
+      "help": "可选。Muvyo v4.2.9 已支持详情页自动 TMDB 补全；如希望列表页 20 部影片也能直接出 TMDB 官图，可填入 TMDB v4 Read Access Token。"
     },
     {
       "key": "builtin_sources",
