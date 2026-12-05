@@ -2,12 +2,12 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，支持可视化勾选源、最近 24h 更新与 Muvyo 内置 TMDB 详情刮削补全。",
-  "release_notes": "v0.2.2：规范 TMDB 命中时详情页空字段格式以确保触发 Muvyo 自动补全，并增加详情页 TMDB 识别过程日志便于排查。",
+  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，支持可视化勾选源、最近 24h 更新与 Muvyo 内置 TMDB 识别。",
+  "release_notes": "v0.2.3：命中 tmdb_id 时保留源站海报、简介、标签与演职员作为兜底（不再清空），同时透出 tmdb_id 并将源站确实缺失的背景图/评分/简介留空给 Muvyo 自动补全，避免 Muvyo 服务端 TMDB 补全超时或未生效时详情页变空。",
   "permissions": {
     "muvyo": ["tmdb.search"],
     "domains": [
