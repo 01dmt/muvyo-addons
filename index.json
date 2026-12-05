@@ -1,16 +1,16 @@
 {
-  "name": "MoonTV 资源库",
-  "sequence": 2,
-  "plugins": [
-    {
-      "id": "01dmt.moontv",
-      "name": "MoonTV 资源库",
-      "version": "0.1.1",
-      "description": "内置实测可用的猫眼、iKun、茅台、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
-      "author": "01dmt",
-      "path": "plugins/01dmt.moontv",
-      "api": 1
-    }
-  ],
-  "public_key": "r1XXwqSoe8lyztECibTlRE2mjKvSPJJHh7gVLjnAvoA="
+ "name": "MoonTV 资源库",
+ "sequence": 3,
+ "plugins": [
+  {
+   "id": "01dmt.moontv",
+   "name": "MoonTV 资源库",
+   "version": "0.1.2",
+   "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
+   "author": "01dmt",
+   "path": "plugins/01dmt.moontv",
+   "api": 1
+  }
+ ],
+ "public_key": "r1XXwqSoe8lyztECibTlRE2mjKvSPJJHh7gVLjnAvoA="
 }

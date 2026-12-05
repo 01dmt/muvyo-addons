@@ -2,12 +2,12 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "内置实测可用的猫眼、iKun、茅台、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
-  "release_notes": "内置 4 个实测可用的影视源及其完整的 API、封面与 m3u8 播放 CDN 域名，安装启用后免配置即可在 Vyo 虚拟库浏览播放；同时保留自定义订阅链接与源筛选能力。",
+  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
+  "release_notes": "修复封面不显示与元数据异常：1）将猫眼等 http:// 封面自动升级为 https:// 并去除 #err 后缀；2）过滤返回 418 防盗链的豆瓣图床，交由 Muvyo 自动补全 TMDB 官图；3）默认优先使用封面与播放全通的 iKun 资源。",
   "permissions": {
     "domains": [
       "api.maoyanapi.top",
