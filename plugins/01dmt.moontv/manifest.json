@@ -2,12 +2,12 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
   "description": "纯 TMDB 刮削模式：仅从源站提取片名、年份、类型与播放分集，由插件直连 TMDB 拉取高清官图海报、横版背景图、评分、简介与带头像演职员表。",
-  "release_notes": "v0.3.0：切换为纯 TMDB 刮削模式——不再使用源站海报兜底，仅提取源站的片名、年份与 movie/tv 类型，在列表页与详情页直连 TMDB API 拉取官图海报、横版背景图、评分、简介、标签与带头像演职员并缓存 7 天。",
+  "release_notes": "v0.3.1：增强电影兼容——完善动作片/科幻片/惊悚片/纪录片/动画电影等二级电影分类识别，并在 TMDB 刮削首选类型未命中时自动跨 movie/tv 类型重试，减少漏刮。",
   "permissions": {
     "muvyo": ["tmdb.search"],
     "domains": [

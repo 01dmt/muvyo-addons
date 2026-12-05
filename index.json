@@ -1,11 +1,11 @@
 {
  "name": "MoonTV 资源库",
- "sequence": 8,
+ "sequence": 9,
  "plugins": [
   {
    "id": "01dmt.moontv",
    "name": "MoonTV 资源库",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "description": "纯 TMDB 刮削模式：仅从源站提取片名、年份、类型与播放分集，由插件直连 TMDB 拉取高清官图海报、横版背景图、评分、简介与带头像演职员表。",
    "author": "01dmt",
    "path": "plugins/01dmt.moontv",
