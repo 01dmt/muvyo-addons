@@ -1,0 +1,16 @@
+{
+  "name": "",
+  "sequence": 1,
+  "plugins": [
+    {
+      "id": "01dmt.moontv",
+      "name": "MoonTV 资源库",
+      "version": "0.1.0",
+      "description": "接入自定义 MoonTV / LunaTV 订阅源或苹果CMS (MacCMS v10) JSON 接口源，支持 Base58 订阅解码与按源筛选，在 Vyo 虚拟库中浏览、搜索与播放。",
+      "author": "01dmt",
+      "path": "plugins/01dmt.moontv",
+      "api": 1
+    }
+  ],
+  "public_key": "r1XXwqSoe8lyztECibTlRE2mjKvSPJJHh7gVLjnAvoA="
+}

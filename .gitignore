@@ -1,0 +1,29 @@
+# Muvyo 只读取加密签名产物（index.json、index.json.sig、plugins/）。
+src/
+dist/
+artifacts/
+
+# 私有凭据、仓库密钥与本地调试文件。
+.private/
+muvyo-signing.json
+*signing*.json
+repo-signing.pem
+*.pem
+*.key
+.env
+.env.*
+*accounts*.json
+*credentials*.json
+*session*.json
+*cookies*.json
+*token*.json
+*.session
+*.cookies
+*.zip
+
+# 本地签名脚本与运行环境。
+mv_addon.py
+.venv/
+__pycache__/
+node_modules/
+.DS_Store

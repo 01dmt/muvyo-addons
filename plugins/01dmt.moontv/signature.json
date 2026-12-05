@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "certificate": {
+  "certificate": {
+   "aud": "mediavault-addon-author",
+   "version": 1,
+   "serial": 29,
+   "author_id": "gh-180213075",
+   "author": "01dmt",
+   "namespace": "01dmt",
+   "public_key": "Pz57QLEr8NfoUJ/MPnvAsCXehKUiQQmjwMplUTNm4nM=",
+   "issued_at": 1796435909,
+   "expires_at": 1827971909,
+   "content_key": "Z46wEKrqEbXeTTBHzxHOg2bG734c4Ca9HANW6R9fB2s=",
+   "content_key_version": 1,
+   "installation_key": "Mb7bl1QWLZcefNLYPYVzAsP617RLbwxNVmrQeaDpHOs="
+  },
+  "signature": "u2RI5iZsxxJFvLcr+n12YLFrE0yMb1By0RGcey921DX3sH1X3WEEK2X3Xzh2rw44EBgW5xrL0aZgatB6nAtGDQ=="
+ },
+ "payload": {
+  "plugin_id": "01dmt.moontv",
+  "version": "0.1.0",
+  "files": {
+   "README.md": "684223e4cd78a304ecae6ac9fa5c9bbcdc7fa60735a4ded4648d3cbaffa85b6c",
+   "encrypted.json": "014e6a855acf27b857e7c192f4bcb9e4b034724dabf5ddea252f506d5de3cace",
+   "manifest.json": "16a408ccfc0b4a51d38717d72c681fef15b540e43aa2e5b4505ea4aefaaa0390"
+  }
+ },
+ "signature": "w2X7YH29EqeosH5kt+F0/MyI9pWQeTVU0GnYWWnCliLNwF5E+1O0jShRMovXxhVvyTtwQczE4h0iq/Q0YhWdBA=="
+}
