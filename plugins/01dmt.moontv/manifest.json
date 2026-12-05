@@ -2,43 +2,69 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "接入自定义 MoonTV / LunaTV 订阅源或苹果CMS (MacCMS v10) JSON 接口源，支持 Base58 订阅解码与按源筛选，在 Vyo 虚拟库中浏览、搜索与播放。",
+  "description": "内置实测可用的猫眼、iKun、茅台、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
+  "release_notes": "内置 4 个实测可用的影视源及其完整的 API、封面与 m3u8 播放 CDN 域名，安装启用后免配置即可在 Vyo 虚拟库浏览播放；同时保留自定义订阅链接与源筛选能力。",
   "permissions": {
-    "domains": [],
+    "domains": [
+      "api.maoyanapi.top",
+      "www.maoyanimg.top",
+      "*.maoyanimg.top",
+      "*.doubanio.com",
+      "play.maoyanplay.top",
+      "*.maoyanplay.top",
+      "ikunzyapi.com",
+      "tu.ikisfyigdaisasdad.com",
+      "ynztctv.com",
+      "*.ynztctv.com",
+      "bfikuncdn.com",
+      "*.bfikuncdn.com",
+      "kkzycdn.com:65",
+      "*.kkzycdn.com:65",
+      "caiji.maotaizy.cc",
+      "mtzy2.com",
+      "*.mtzy2.com",
+      "*.tix8opu.cn",
+      "iqiyizyapi.com",
+      "tu.iqiyizyimg.com",
+      "*.iqiyizyimg.com",
+      "play.ly166.com:65",
+      "*.ly166.com:65",
+      "raw.githubusercontent.com"
+    ],
     "user_domains": {
-      "label": "允许访问的源站与媒体域名",
-      "help": "每行填写一个公网域名（支持 *.example.com）。使用远程订阅时请加入订阅托管域名（如 raw.githubusercontent.com），以及所启用源站的 API、封面图床和 m3u8 播放分片域名。",
+      "label": "额外允许访问的自定义域名（可选）",
+      "help": "使用内置源时无需填写。仅当你添加了自定义订阅或其它源站时，再补充对应 API、封面和 m3u8 分片域名（支持 *.example.com）。",
       "max": 64
     }
   },
   "config": [
     {
       "key": "subscription_url",
-      "label": "远程订阅链接",
+      "label": "远程订阅链接（可选）",
       "type": "url",
       "width": "full",
-      "placeholder": "https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/LunaTV-config.txt",
-      "help": "可选。支持 MoonTV / LunaTV 远程订阅地址（自动识别 Base58、Base64 或明文 JSON），按 cache_time 自动缓存。请将该链接的域名加入上方允许访问的域名。"
+      "placeholder": "留空则直接使用内置的 4 个实测可用源",
+      "help": "可选。支持 MoonTV / LunaTV 远程订阅地址（自动识别 Base58、Base64 或明文 JSON）。留空则直接启用内置源。"
     },
     {
       "key": "sources",
       "label": "自定义源配置（可选）",
       "type": "textarea",
       "width": "full",
-      "placeholder": "粘贴 MoonTV config.json、Base58 字符串，或每行一条：源名称|https://example.com/api.php/provide/vod",
-      "help": "可与远程订阅二选一或同时使用（自定义源优先）。支持 JSON（含 api_site）、Base58 编码串，或每行「名称|接口地址」。"
+      "placeholder": "留空使用内置源；或粘贴 config.json / Base58 / 每行「源名称|接口地址」",
+      "help": "可选。填写后将覆盖默认内置源（或与远程订阅合并）。"
     },
     {
       "key": "enabled_sources",
       "label": "只启用指定源（关键词）",
       "type": "text",
       "width": "full",
-      "placeholder": "例如：豆瓣,卧龙,茅台（留空表示全部）",
-      "help": "订阅包含大量源时强烈建议填写！用逗号分隔源名称或标识关键词，仅启用匹配的源，避免超出域名授权数量或搜索变慢。"
+      "placeholder": "例如：猫眼,iKun（留空表示全部启用）",
+      "help": "用逗号分隔源名称关键词，仅启用匹配的源。"
     },
     {
       "key": "play_prefer",
@@ -51,7 +77,7 @@
       "key": "hide_categories",
       "label": "隐藏分类关键词",
       "type": "text",
-      "default": "伦理,福利,写真,里番",
+      "default": "伦理,福利,写真,里番,擦边",
       "help": "英文或中文逗号分隔，分类名包含这些关键词时将被过滤隐藏，留空表示不过滤。"
     },
     {
@@ -70,15 +96,15 @@
       "label": "通过系统代理请求",
       "type": "bool",
       "default": "false",
-      "help": "开启后将通过 Muvyo 配置的系统代理发起接口请求（拉取 GitHub 订阅时如直连不通建议开启）。"
+      "help": "开启后将通过 Muvyo 配置的系统代理发起接口请求。"
     }
   ],
   "settings": {
-    "description": "使用说明：\n1. 在「远程订阅链接」填入 LunaTV / MoonTV 订阅地址，或在「自定义源配置」粘贴 JSON / Base58 / 按行配置。\n2. 订阅源较多时，建议在「只启用指定源」填入你常用的 2–5 个源名称关键词（如：豆瓣,卧龙,茅台）。\n3. 在「连接设置 → 允许访问的源站与媒体域名」中加入订阅域名（如 raw.githubusercontent.com）以及启用源站的 API、封面和 m3u8 分片域名。\n4. 保存并启用后，前往「封面 & 虚拟库」新建虚拟库，来源选择「MoonTV 资源库」即可浏览和播放。",
+    "description": "开箱即用说明：\n1. 插件已内置 4 个实测可用源（猫眼资源、iKun资源、茅台资源、爱奇艺资源）并授权了对应 API、封面与播放域名，安装后直接「启用」即可在「封面 & 虚拟库」挂载使用。\n2. 如需接入更多自定义 MoonTV / LunaTV 订阅源，再填写下方订阅链接并在连接设置补充对应域名即可。",
     "columns": 2,
     "sections": [
       {
-        "title": "订阅与内容源",
+        "title": "订阅与内容源（留空即用内置源）",
         "columns": 1,
         "fields": ["subscription_url", "sources", "enabled_sources"]
       },

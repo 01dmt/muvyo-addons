@@ -19,12 +19,12 @@
  },
  "payload": {
   "plugin_id": "01dmt.moontv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "files": {
    "README.md": "684223e4cd78a304ecae6ac9fa5c9bbcdc7fa60735a4ded4648d3cbaffa85b6c",
-   "encrypted.json": "014e6a855acf27b857e7c192f4bcb9e4b034724dabf5ddea252f506d5de3cace",
-   "manifest.json": "16a408ccfc0b4a51d38717d72c681fef15b540e43aa2e5b4505ea4aefaaa0390"
+   "encrypted.json": "631e19016225c8fbe44f2c5686c66ac27107f3767502799128a0291c72e8ce04",
+   "manifest.json": "d46e05c6f9b392dd838e9b88ab2aea44f5f3f4c2b247e273582c01911fb41dcc"
   }
  },
- "signature": "w2X7YH29EqeosH5kt+F0/MyI9pWQeTVU0GnYWWnCliLNwF5E+1O0jShRMovXxhVvyTtwQczE4h0iq/Q0YhWdBA=="
+ "signature": "KqNkJ3+8VyMm4df0y5quyZ5jwU1irkM+ZYM23FarwOD1K/75KlTKhfdr7+wpvwtnK7huhbTjLuP4hytnIIAZBw=="
 }
