@@ -2,12 +2,12 @@
   "api": 1,
   "id": "01dmt.moontv",
   "name": "MoonTV 资源库",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "min_mv_version": "4.0.8",
   "author": "01dmt",
   "entry": "main.js",
-  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，免配置开箱即用；同时支持自定义 MoonTV / LunaTV Base58 订阅扩展。",
-  "release_notes": "修复封面不显示与元数据异常：1）将猫眼等 http:// 封面自动升级为 https:// 并去除 #err 后缀；2）过滤返回 418 防盗链的豆瓣图床，交由 Muvyo 自动补全 TMDB 官图；3）默认优先使用封面与播放全通的 iKun 资源。",
+  "description": "内置实测可用的 iKun、茅台、猫眼、爱奇艺等苹果CMS (MacCMS v10) JSON 源，支持可视化勾选源、最近 24h 更新、主分类精简与 MoonTV / LunaTV 订阅扩展。",
+  "release_notes": "v0.2.0：1）内置源升级为可视化多选框，自由勾选启用的源；2）新增「最近 24h 更新」入口与「仅显示一级主分类」精简开关；3）完善元数据字段映射（type_id_1 精准类型、vod_duration 分集时长、vod_pic_slide 背景图、vod_writer 编剧、全角空格与标题清洗）。",
   "permissions": {
     "domains": [
       "api.maoyanapi.top",
@@ -43,28 +43,24 @@
   },
   "config": [
     {
-      "key": "subscription_url",
-      "label": "远程订阅链接（可选）",
-      "type": "url",
+      "key": "builtin_sources",
+      "label": "启用内置源",
+      "type": "multiselect",
       "width": "full",
-      "placeholder": "留空则直接使用内置的 4 个实测可用源",
-      "help": "可选。支持 MoonTV / LunaTV 远程订阅地址（自动识别 Base58、Base64 或明文 JSON）。留空则直接启用内置源。"
+      "options": [
+        { "value": "ikun", "label": "iKun资源（推荐 · 封面与播放全通）" },
+        { "value": "maotai", "label": "茅台资源（片库全 · 欧美/热剧更新快）" },
+        { "value": "maoyan", "label": "猫眼资源（播放流畅 · 部分封面依赖 TMDB 补全）" },
+        { "value": "iqiyi", "label": "爱奇艺资源（综合片库）" }
+      ],
+      "help": "勾选要启用的内置源；全部不选且未填自定义源时，默认启用全部内置源。"
     },
     {
-      "key": "sources",
-      "label": "自定义源配置（可选）",
-      "type": "textarea",
-      "width": "full",
-      "placeholder": "留空使用内置源；或粘贴 config.json / Base58 / 每行「源名称|接口地址」",
-      "help": "可选。填写后将覆盖默认内置源（或与远程订阅合并）。"
-    },
-    {
-      "key": "enabled_sources",
-      "label": "只启用指定源（关键词）",
-      "type": "text",
-      "width": "full",
-      "placeholder": "例如：猫眼,iKun（留空表示全部启用）",
-      "help": "用逗号分隔源名称关键词，仅启用匹配的源。"
+      "key": "top_categories_only",
+      "label": "仅显示一级主分类",
+      "type": "bool",
+      "default": "false",
+      "help": "开启后隐藏苹果CMS里几十个细分二级分类，只保留「全部最新」「最近 24h 更新」和一级大类（电影、连续剧、综艺、动漫等）。"
     },
     {
       "key": "play_prefer",
@@ -77,7 +73,7 @@
       "key": "hide_categories",
       "label": "隐藏分类关键词",
       "type": "text",
-      "default": "伦理,福利,写真,里番,擦边",
+      "default": "伦理,福利,写真,里番,擦边,预告片,资讯",
       "help": "英文或中文逗号分隔，分类名包含这些关键词时将被过滤隐藏，留空表示不过滤。"
     },
     {
@@ -97,21 +93,50 @@
       "type": "bool",
       "default": "false",
       "help": "开启后将通过 Muvyo 配置的系统代理发起接口请求。"
+    },
+    {
+      "key": "subscription_url",
+      "label": "远程订阅链接（可选）",
+      "type": "url",
+      "width": "full",
+      "placeholder": "https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/LunaTV-config.txt",
+      "help": "可选。支持 MoonTV / LunaTV 远程订阅地址（自动识别 Base58、Base64 或明文 JSON）。"
+    },
+    {
+      "key": "sources",
+      "label": "自定义源配置（可选）",
+      "type": "textarea",
+      "width": "full",
+      "placeholder": "粘贴 config.json / Base58 / 每行「源名称|接口地址」",
+      "help": "可选。可与内置源或远程订阅配合使用。"
+    },
+    {
+      "key": "enabled_sources",
+      "label": "自定义源过滤关键词（可选）",
+      "type": "text",
+      "width": "full",
+      "placeholder": "例如：豆瓣,卧龙（仅对远程订阅/自定义源生效，留空不过滤）",
+      "help": "当远程订阅包含大量源时，用逗号分隔关键词筛选要启用的自定义源。"
     }
   ],
   "settings": {
-    "description": "开箱即用说明：\n1. 插件已内置 4 个实测可用源（猫眼资源、iKun资源、茅台资源、爱奇艺资源）并授权了对应 API、封面与播放域名，安装后直接「启用」即可在「封面 & 虚拟库」挂载使用。\n2. 如需接入更多自定义 MoonTV / LunaTV 订阅源，再填写下方订阅链接并在连接设置补充对应域名即可。",
+    "description": "使用说明：\n1. 在下方「启用内置源」直接勾选你想要的源（推荐优先勾选 iKun资源、茅台资源），保存启用后即可在「封面 & 虚拟库」挂载。\n2. 如果觉得分类太多，打开「仅显示一级主分类」即可精简为大类 + 最近 24h 更新。\n3. 需要接入更多第三方源时，再展开下方「扩展订阅与自定义源」并在连接设置补充对应域名。",
     "columns": 2,
     "sections": [
       {
-        "title": "订阅与内容源（留空即用内置源）",
-        "columns": 1,
-        "fields": ["subscription_url", "sources", "enabled_sources"]
+        "title": "内置源与分类展示",
+        "columns": 2,
+        "fields": ["builtin_sources", "top_categories_only", "hide_categories"]
       },
       {
-        "title": "播放与过滤",
+        "title": "播放与网络",
         "columns": 2,
-        "fields": ["play_prefer", "hide_categories", "timeout", "use_proxy"]
+        "fields": ["play_prefer", "timeout", "use_proxy"]
+      },
+      {
+        "title": "扩展订阅与自定义源（可选）",
+        "columns": 1,
+        "fields": ["subscription_url", "sources", "enabled_sources"]
       }
     ]
   },
